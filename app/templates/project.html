@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+
+{% block og_type %}article{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": {{ project.title | tojson }},
+    "description": {{ project.overview | tojson }},
+    "url": "{{ site_url }}/projects/{{ project.slug }}",
+    "genre": {{ project.domain | tojson }},
+    "keywords": {{ project.tech | join(", ") | tojson }},
+    {% if project.start %}"dateCreated": "{{ project.start.strftime('%Y-%m') }}",{% endif %}
+    "creator": {
+        "@type": "Person",
+        "name": {{ profile.name | tojson }},
+        "jobTitle": {{ project.role | tojson }},
+        "worksFor": {"@type": "Organization", "name": {{ project.company | tojson }}}
+    }
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Projects", "item": "{{ site_url }}/projects"},
+        {"@type": "ListItem", "position": 2, "name": {{ project.title | tojson }}, "item": "{{ site_url }}/projects/{{ project.slug }}"}
+    ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<article class="case">
+    <header class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb mono reveal" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="/projects">Projects</a></li>
+                    <li><a href="/projects?domain={{ project.domain | urlencode }}">{{ project.domain }}</a></li>
+                    <li aria-current="page">{{ project.title }}</li>
+                </ol>
+            </nav>
+            <h1 class="page-title reveal">{{ project.title }}</h1>
+            <div class="reveal">{{ ui.project_meta(project) }}</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <figure class="diagram-figure reveal">
+            <div class="diagram-scroll" tabindex="0" aria-label="Architecture diagram, scrollable">{{ project.diagram_svg | safe }}</div>
+            <figcaption class="mono">Simplified architecture · {{ project.tech[:4] | join(" · ") }}</figcaption>
+        </figure>
+
+        <div class="case-layout">
+            <div class="case-main">
+                <section class="case-section reveal" aria-labelledby="overview">
+                    <h2 id="overview"><span class="label-index">01</span> Overview</h2>
+                    <p>{{ project.overview }}</p>
+                </section>
+
+                <section class="case-section reveal" aria-labelledby="built">
+                    <h2 id="built"><span class="label-index">02</span> What I built</h2>
+                    <ul class="bullet-list">
+                        {% for b in project.bullets %}<li>{{ b }}</li>{% endfor %}
+                    </ul>
+                </section>
+
+                <section class="case-section reveal" aria-labelledby="highlights">
+                    <h2 id="highlights"><span class="label-index">03</span> Highlights</h2>
+                    <ul class="highlight-grid">
+                        {% for h in project.highlights %}<li class="highlight-card">{{ h }}</li>{% endfor %}
+                    </ul>
+                </section>
+
+                <section class="case-section reveal" aria-labelledby="stack">
+                    <h2 id="stack"><span class="label-index">04</span> Tech stack</h2>
+                    {{ ui.tags(project.tech) }}
+                </section>
+
+                <section class="case-section reveal" aria-labelledby="related">
+                    <h2 id="related"><span class="label-index">05</span> Related blog posts</h2>
+                    {% if related_posts %}
+                    <div class="post-grid post-grid-2">
+                        {% for post in related_posts %}{{ ui.post_card(post) }}{% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="muted">No write-ups for this project yet. <a href="/blog" class="text-link">Browse the blog <span aria-hidden="true">→</span></a></p>
+                    {% endif %}
+                </section>
+            </div>
+
+            <aside class="case-aside reveal" aria-label="Project facts">
+                <dl class="fact-list mono">
+                    <div><dt>Company</dt><dd>{{ project.company }}</dd></div>
+                    <div><dt>Role</dt><dd>{{ project.role }}</dd></div>
+                    <div><dt>Dates</dt><dd{% if not project.start %} class="todo"{% endif %}>{{ project.period }}</dd></div>
+                    <div><dt>Domain</dt><dd>{{ project.domain }}</dd></div>
+                </dl>
+            </aside>
+        </div>
+    </div>
+
+    <nav class="container pager" aria-label="More projects">
+        {% if prev_project %}
+        <a href="/projects/{{ prev_project.slug }}" class="pager-link"><span class="label">← Previous</span>{{ prev_project.title }}</a>
+        {% else %}<span></span>{% endif %}
+        {% if next_project %}
+        <a href="/projects/{{ next_project.slug }}" class="pager-link next"><span class="label">Next →</span>{{ next_project.title }}</a>
+        {% endif %}
+    </nav>
+</article>
+
+{% endblock %}

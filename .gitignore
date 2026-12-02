@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets and local config
+.env
+.env.*
+.claude/settings.local.json
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

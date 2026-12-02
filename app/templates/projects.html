@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+
+{% block content %}
+
+{% call ui.page_hero("Projects", "Real systems, <span class=\"gradient-text\">real numbers.</span>", "Backend and automation work across Telecom, Retail, Energy and Airline: what I built and what changed because of it.") %}
+<form class="filter-bar reveal" action="/projects" method="get" data-project-filter>
+    <fieldset class="chip-row">
+        <legend class="sr-only">Filter by domain</legend>
+        <a href="/projects{% if active_tech %}?tech={{ active_tech | urlencode }}{% endif %}"
+           class="chip{% if not active_domain %} active{% endif %}" data-domain=""
+           {% if not active_domain %}aria-current="true"{% endif %}>All</a>
+        {% for d in domains %}
+        <a href="/projects?domain={{ d | urlencode }}{% if active_tech %}&amp;tech={{ active_tech | urlencode }}{% endif %}"
+           class="chip{% if d == active_domain %} active{% endif %}" data-domain="{{ d }}"
+           {% if d == active_domain %}aria-current="true"{% endif %}>{{ d }}</a>
+        {% endfor %}
+    </fieldset>
+
+    <div class="select-wrap">
+        <label for="tech-filter" class="sr-only">Filter by technology</label>
+        <select id="tech-filter" name="tech" data-tech-select>
+            <option value="">All technologies</option>
+            {% for t in tech_options %}
+            <option value="{{ t }}"{% if t == active_tech %} selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+        {% if active_domain %}<input type="hidden" name="domain" value="{{ active_domain }}">{% endif %}
+        <noscript><button type="submit" class="button button-small">Apply</button></noscript>
+    </div>
+</form>
+{% endcall %}
+
+<section class="section section-tight" aria-label="Project list">
+    <div class="container">
+        <p class="result-count mono" aria-live="polite" data-result-count>
+            Showing {{ projects | length }} of {{ total }} projects
+        </p>
+        <div class="project-grid" data-project-list>
+            {% for p in projects %}{{ ui.project_card(p, heading="h2") }}{% endfor %}
+        </div>
+        <div class="empty-state" data-empty {% if projects %}hidden{% endif %}>
+            <p>No projects match this filter.</p>
+            <a href="/projects" class="text-link">Clear filters <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

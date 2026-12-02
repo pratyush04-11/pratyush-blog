@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+
+{% block content %}
+
+{% call ui.page_hero("Blog", "Notes from the <span class=\"gradient-text\">backend.</span>", "Python, APIs, distributed systems and cloud infrastructure, written from hands-on work.") %}
+<form class="blog-search reveal" action="/blog" method="get" role="search">
+    <label for="blog-q" class="sr-only">Search articles</label>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <input id="blog-q" name="q" type="search" value="{{ q }}" placeholder="Search articles…" autocomplete="off" data-blog-search>
+    {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+    <kbd class="mono" aria-hidden="true">/</kbd>
+</form>
+
+<nav class="chip-row reveal" aria-label="Categories">
+    <a href="/blog{% if q %}?q={{ q | urlencode }}{% endif %}" class="chip{% if not active_category %} active{% endif %}"
+       {% if not active_category %}aria-current="true"{% endif %}>All</a>
+    {% for c in categories %}
+    <a href="/blog?category={{ c | urlencode }}{% if q %}&amp;q={{ q | urlencode }}{% endif %}"
+       class="chip{% if c == active_category %} active{% endif %}"
+       {% if c == active_category %}aria-current="true"{% endif %}>{{ c }}</a>
+    {% endfor %}
+</nav>
+{% endcall %}
+
+{% set show_featured = posts and not q and not active_category %}
+
+<section class="section section-tight" aria-label="Articles">
+    <div class="container">
+        <div class="post-grid" data-post-list>
+            {% for post in posts %}
+            {{ ui.post_card(post, featured=(show_featured and loop.first)) }}
+            {% endfor %}
+        </div>
+        <p class="empty-state" data-empty {% if posts %}hidden{% endif %}>No articles match your search.</p>
+    </div>
+</section>
+
+{% endblock %}

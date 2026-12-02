@@ -1,0 +1,14 @@
+.venv
+.git
+.env
+__pycache__
+*.pyc
+tests
+.pytest_cache
+.vscode
+.idea
+*.md
+!content/**/*.md
+docker-compose.yml
+render.yaml
+requirements-dev.txt

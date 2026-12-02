@@ -1,0 +1,94 @@
+[
+    {
+        "slug": "rf-engineering-site-build-automation",
+        "title": "RF Engineering Site Build Automation",
+        "company": "Amdocs",
+        "role": "Advanced Software Developer",
+        "start": "2025-09",
+        "end": null,
+        "domain": "Telecom",
+        "overview": "A platform that automates the RF engineering site build process for a Telecom client, built from scratch as a set of async microservices.",
+        "bullets": [
+            "Designed the system architecture and built the backend as multiple async FastAPI microservices, using SQLAlchemy ORM with Amazon Aurora PostgreSQL.",
+            "Integrated Apache Kafka for event streaming, decoupling microservices and absorbing load spikes.",
+            "Scaled services with the Kubernetes Horizontal Pod Autoscaler on AKS, and improved resilience with retries, timeouts, health checks and structured logging.",
+            "Built an API-based migration of 15,000+ records from a third-party NoSQL source into PostgreSQL, with ongoing synchronization so the platform always works on consistent, up-to-date data.",
+            "Delivered AI automation for the RF site build process, shipped through CI/CD pipelines."
+        ],
+        "highlights": ["15,000+ records migrated and kept in sync", "built from scratch", "event-driven and autoscaling"],
+        "tech": ["Python", "FastAPI", "asyncio", "SQLAlchemy", "PostgreSQL", "Amazon Aurora (AWS)", "Apache Kafka", "Azure AKS", "Kubernetes HPA", "CI/CD", "Agile/Scrum", "Jira"],
+        "featured": true
+    },
+    {
+        "slug": "retail-client-status-page",
+        "title": "Retail Client Status Page",
+        "company": "Accenture",
+        "role": "Full-Stack Python Developer",
+        "start": "2024-06",
+        "end": "2025-09",
+        "domain": "Retail",
+        "overview": "A real-time status dashboard showing live high-severity incidents for a retail client.",
+        "bullets": [
+            "Developed a real-time incident status dashboard with FastAPI and REST APIs, pulling live Sev1/Sev2 incident data from ServiceNow.",
+            "Implemented event-driven communication with Redis Pub/Sub, and used Celery Beat and Celery Workers to sync incident updates every minute.",
+            "Containerized the application with Docker and owned the full CI/CD pipeline to Azure AKS using GitHub Actions.",
+            "Wrote PyTest unit tests for reliability and code quality, and supported post-deployment enhancements."
+        ],
+        "highlights": ["real-time updates every minute", "full CI/CD ownership", "event-driven with Redis Pub/Sub"],
+        "tech": ["Python", "FastAPI", "REST APIs", "ServiceNow", "Redis", "Celery", "Docker", "Azure AKS", "GitHub Actions", "PyTest"],
+        "featured": true
+    },
+    {
+        "slug": "energy-sector-incident-automation",
+        "title": "Energy Sector Incident Automation",
+        "company": "Accenture",
+        "role": "Automation Engineer",
+        "start": "2025-03",
+        "end": "2025-06",
+        "domain": "Energy",
+        "overview": "Automation that resolves recurring ServiceNow incidents without manual work.",
+        "bullets": [
+            "Built Python scripts that automated ServiceNow incident resolution, reducing SLA breaches by 30%."
+        ],
+        "highlights": ["30% fewer SLA breaches"],
+        "tech": ["Python", "ServiceNow", "REST APIs"],
+        "featured": false
+    },
+    {
+        "slug": "airline-revenue-accounting-automation",
+        "title": "Airline Revenue & Accounting Automation",
+        "company": "Accenture",
+        "role": "Python Developer",
+        "start": "2019-09",
+        "end": "2024-02",
+        "domain": "Airline",
+        "overview": "Automation pipelines for critical revenue and accounting data in high-volume airline systems.",
+        "bullets": [
+            "Led Python development for high-volume Airline Revenue and Accounting systems.",
+            "Developed and maintained Django-based automation pipelines for critical revenue file transfers, reducing manual effort by 40%.",
+            "Designed SQL queries and ETL jobs with SSIS and SSAS, improving reporting efficiency.",
+            "Built Python orchestration scripts that increased data accuracy and reduced downtime."
+        ],
+        "highlights": ["40% less manual effort", "4.5 years on a high-volume system"],
+        "tech": ["Python", "Django", "SQL Server", "SSIS", "SSAS", "ETL"],
+        "featured": false
+    },
+    {
+        "slug": "csl-report-automation",
+        "title": "CSL Report Automation (Network Tooling & Automation)",
+        "company": "Accenture",
+        "role": "Team Lead, Network Tooling and Automation",
+        "start": null,
+        "end": null,
+        "domain": "Internal tooling",
+        "overview": "Optimizing and fully automating a slow monthly reporting process.",
+        "bullets": [
+            "Refactored a 600-line CSL reporting script to 300 lines using time and space complexity optimization and structured logging.",
+            "Cut execution time from 2 hours to under 30 minutes.",
+            "Automated monthly report generation and delivery to SharePoint with Docker, AKS and GitHub Actions, so it now runs with no manual effort."
+        ],
+        "highlights": ["2 hours → under 30 minutes", "half the code", "zero manual effort"],
+        "tech": ["Python", "Docker", "Azure AKS", "GitHub Actions", "SharePoint"],
+        "featured": false
+    }
+]

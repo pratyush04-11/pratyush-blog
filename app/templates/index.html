@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+
+{% block content %}
+
+<section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+        <div class="masthead mono reveal" aria-hidden="true">
+            <span>{{ profile.name | upper }}</span><span class="sep">/</span>
+            <span>{{ profile.location | upper }}</span><span class="sep">/</span>
+            <span>SINCE {{ profile.since }}</span>
+            <span class="masthead-right"><span class="pulse"></span>{{ profile.position | upper }} @ {{ profile.company | upper }}</span>
+        </div>
+
+        <div class="hero-grid">
+            <div class="hero-content">
+                <p class="label reveal">— Hello, I'm {{ profile.first_name }}</p>
+                <h1 class="hero-title reveal" id="hero-title">
+                    Backend systems,
+                    <span class="gradient-text">built to scale.</span>
+                </h1>
+
+                <div class="hero-byline reveal">
+                    <span class="byline-rule" aria-hidden="true"></span>
+                    <p>
+                        <strong>{{ profile.name }}</strong>
+                        <span class="dot" aria-hidden="true">·</span>
+                        {{ profile.title }}
+                    </p>
+                </div>
+                <p class="hero-facts mono reveal">
+                    {{ profile.location | upper }} · {{ profile.years }} YEARS · AZ-900 CERTIFIED
+                </p>
+
+                <p class="hero-description reveal">{{ profile.tagline }}</p>
+
+                <div class="hero-actions reveal">
+                    <a href="/projects" class="button button-primary">Explore my work <span aria-hidden="true">→</span></a>
+                    <a href="/blog" class="button button-ghost">Read my blog</a>
+                </div>
+            </div>
+
+            {# Terminal card: every value comes from data/profile.json #}
+            <div class="terminal reveal" role="img" aria-label="Summary of {{ profile.first_name }}'s tech stack and current role">
+                <div class="terminal-bar" aria-hidden="true">
+                    <span class="traffic"><i></i><i></i><i></i></span>
+                    <span class="terminal-path">~/pratyush/stack.toml</span>
+                    <span class="terminal-live"><span class="pulse"></span>PROD</span>
+                </div>
+                <div class="terminal-body mono" aria-hidden="true">
+                    <p><span class="t-prompt">$</span> cat stack.toml</p>
+                    <p class="t-comment"># {{ profile.years }} years · REST APIs · microservices · automation</p>
+                    <dl class="t-table">
+                        <div><dt>[backend]</dt><dd>python · fastapi · django · flask</dd></div>
+                        <div><dt>[orm]</dt><dd>sqlalchemy · asyncio</dd></div>
+                        <div><dt>[data]</dt><dd>postgresql · aurora · redis</dd></div>
+                        <div><dt>[events]</dt><dd>apache-kafka · celery</dd></div>
+                        <div><dt>[cloud]</dt><dd>azure-aks · aws · docker</dd></div>
+                        <div><dt>[ci]</dt><dd>github-actions · gitlab</dd></div>
+                    </dl>
+                    <hr>
+                    <p><span class="t-key">role</span>    = <span class="t-str">"{{ profile.position }}"</span></p>
+                    <p><span class="t-key">company</span> = <span class="t-str">"{{ profile.company }}"</span></p>
+                    <p><span class="t-key">domain</span>  = <span class="t-str">"Telecom · RF Engineering"</span><span class="cursor"></span></p>
+                </div>
+            </div>
+        </div>
+
+        <dl class="stats reveal">
+            {% for value, label in stats %}
+            <div class="stat"><dt class="mono">{{ label }}</dt><dd>{{ value }}</dd></div>
+            {% endfor %}
+        </dl>
+    </div>
+</section>
+
+
+<section class="section" aria-labelledby="about-title">
+    <div class="container about-split">
+        {{ ui.section_head("01", "About me", "Clean design. <span class=\"muted\">Robust systems.</span>", id="about-title") }}
+        <div class="prose-lg reveal">
+            <p>{{ profile.about[0] }}</p>
+            <p>{{ profile.about[2] }}</p>
+            <div class="inline-links">
+                <a href="/about" class="text-link">More about me <span aria-hidden="true">→</span></a>
+                <a href="/experience" class="text-link">Experience <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="section section-alt" aria-labelledby="featured-title">
+    <div class="container">
+        {{ ui.section_head("02", "Featured projects", "Selected work.", "Production systems in Telecom and Retail, built with async Python, event streaming and Kubernetes.", "/projects", "All projects", id="featured-title") }}
+        <div class="project-grid project-grid-featured">
+            {% for p in projects %}{{ ui.project_card(p) }}{% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<section class="section" aria-labelledby="journey-title">
+    <div class="container about-split">
+        {{ ui.section_head("03", "Professional journey", "Where I've worked.", link="/experience", link_label="Full experience", id="journey-title") }}
+        {{ ui.timeline(experience, compact=True) }}
+    </div>
+</section>
+
+
+{% if posts %}
+<section class="section section-alt" aria-labelledby="writing-title">
+    <div class="container">
+        {{ ui.section_head("04", "Latest articles", "Notes from the <span class=\"gradient-text\">backend</span>.", link="/blog", link_label="All articles", id="writing-title") }}
+        <div class="post-grid">
+            {% for post in posts %}{{ ui.post_card(post) }}{% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+
+<section class="section cta" aria-labelledby="cta-title">
+    <div class="container narrow center">
+        <p class="label reveal">— 05 Contact</p>
+        <h2 class="cta-title reveal" id="cta-title">Let's build something <span class="gradient-text">reliable</span>.</h2>
+        <p class="section-lead reveal">Backend engineering, microservices or automation: the quickest way to reach me is email.</p>
+        <div class="hero-actions center reveal">
+            <a href="mailto:{{ profile.email }}" class="button button-primary">Email me <span aria-hidden="true">↗</span></a>
+            <a href="{{ profile.linkedin }}" class="button button-ghost" target="_blank" rel="me noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+        </div>
+        <p class="cta-email mono reveal">{{ profile.email }}</p>
+    </div>
+</section>
+
+{% endblock %}

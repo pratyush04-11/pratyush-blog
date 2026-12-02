@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+
+{% block content %}
+
+{% call ui.page_hero("About", "I automate the boring parts, <span class=\"gradient-text\">so people can focus.</span>", profile.tagline) %}{% endcall %}
+
+<section class="section section-tight" aria-labelledby="bio-title">
+    <div class="container about-layout">
+        <aside class="profile-card reveal" aria-label="Profile">
+            {{ ui.avatar("lg") }}
+            <div>
+                <p class="profile-name">{{ profile.name }}</p>
+                <p class="profile-role">{{ profile.title }}</p>
+            </div>
+            <dl class="fact-list mono">
+                <div><dt>Current</dt><dd>{{ profile.position }}, {{ profile.company }}</dd></div>
+                <div><dt>Office</dt><dd>{{ profile.company_location }}</dd></div>
+                <div><dt>Based in</dt><dd>{{ profile.location }}</dd></div>
+                <div><dt>Experience</dt><dd>{{ profile.years }} years</dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd></div>
+            </dl>
+        </aside>
+
+        <div>
+            <h2 class="sr-only" id="bio-title">Biography</h2>
+            <div class="prose-lg reveal">
+                {% for paragraph in profile.about %}<p>{{ paragraph }}</p>{% endfor %}
+            </div>
+
+            <div class="info-grid">
+                <section class="info-card reveal" aria-labelledby="cert-title">
+                    <h3 class="label" id="cert-title">Certification</h3>
+                    <ul>{% for c in profile.certifications %}<li>{{ c }}</li>{% endfor %}</ul>
+                </section>
+                <section class="info-card reveal" aria-labelledby="edu-title">
+                    <h3 class="label" id="edu-title">Education</h3>
+                    <ul>
+                        {% for e in profile.education %}
+                        <li>{{ e.degree }}<span class="muted">, {{ e.school }}, {{ e.location }} ({{ e.year }})</span></li>
+                        {% endfor %}
+                    </ul>
+                </section>
+                <section class="info-card reveal" aria-labelledby="lang-title">
+                    <h3 class="label" id="lang-title">Languages</h3>
+                    <ul>{% for l in profile.languages %}<li>{{ l }}</li>{% endfor %}</ul>
+                </section>
+            </div>
+
+            <div class="inline-links reveal">
+                <a href="/experience" class="text-link">Experience &amp; skills <span aria-hidden="true">→</span></a>
+                <a href="/projects" class="text-link">Projects <span aria-hidden="true">→</span></a>
+                <a href="/contact" class="text-link">Contact <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if profile.workspace_photo %}
+<section class="section section-tight">
+    <div class="container">
+        {{ ui.picture(profile.workspace_photo, profile.first_name ~ "'s workspace", 1600, 900, "(max-width: 1200px) 100vw, 1200px", cls="workspace-photo reveal") }}
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

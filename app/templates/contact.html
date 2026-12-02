@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+
+{% block content %}
+
+{% call ui.page_hero("Contact", "Let's <span class=\"gradient-text\">talk.</span>", "Backend engineering, microservices or automation. Email is the quickest way to reach me; LinkedIn works too.") %}{% endcall %}
+
+<section class="section section-tight" aria-label="Contact options">
+    <div class="container narrow">
+        {{ ui.contact_links() }}
+    </div>
+</section>
+
+{% endblock %}

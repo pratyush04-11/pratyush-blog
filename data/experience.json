@@ -1,0 +1,37 @@
+[
+    {
+        "role": "Advanced Software Developer",
+        "company": "Amdocs",
+        "location": "Gurugram, India",
+        "start": "2025-09",
+        "end": null,
+        "summary": "Building an RF Engineering site build automation platform for the Telecom domain, starting from scratch.",
+        "bullets": [
+            "Own system design and develop backend microservices with Python, async FastAPI and SQLAlchemy.",
+            "Migrated 15,000+ records from a third-party application's NoSQL database to Amazon Aurora PostgreSQL (AWS) through APIs, keeping all data in sync for the site build platform.",
+            "Engineered the platform for scalability and robustness using asyncio, Apache Kafka to decouple services, Kubernetes autoscaling (HPA) on AKS, and retries, timeouts and health checks.",
+            "Implemented AI-driven automation for RF site build workflows.",
+            "Deploy services to Azure Kubernetes Service (AKS) through automated CI/CD pipelines.",
+            "Deliver features in Agile/Scrum sprints, planning and tracking user stories in Jira."
+        ],
+        "tech": ["Python", "FastAPI", "asyncio", "SQLAlchemy", "PostgreSQL", "Amazon Aurora", "Apache Kafka", "Azure AKS", "Kubernetes HPA", "CI/CD", "Jira"]
+    },
+    {
+        "role": "Application Developer Analyst",
+        "company": "Accenture Solutions Pvt. Ltd.",
+        "location": "Noida, India",
+        "start": "2019-08",
+        "end": "2025-09",
+        "summary": "Six years building backend services and automation for Airline, Energy and Retail clients.",
+        "bullets": [
+            "Led the Network Tooling and Automation team, owning Python automation, report pipelines and deployments to Azure Kubernetes Service (AKS).",
+            "Refactored a 600-line CSL reporting script to 300 lines using time and space complexity optimization and structured logging, cutting execution time from 2 hours to under 30 minutes.",
+            "Automated monthly report generation and delivery to SharePoint with Docker, AKS and GitHub Actions, removing all of the manual effort.",
+            "Deployed two major Django applications on Azure AKS, streamlining production releases and improving scalability.",
+            "Built and deployed Python microservices with FastAPI on Azure AKS.",
+            "Integrated REST APIs with Rundeck and ServiceNow to automate incident handling and alerting.",
+            "Served as subject matter expert (SME) for API automation and Python scripting, mentoring team members."
+        ],
+        "tech": ["Python", "Django", "FastAPI", "SQL Server", "SSIS", "SSAS", "Docker", "Azure AKS", "GitHub Actions", "ServiceNow", "Rundeck", "SharePoint"]
+    }
+]

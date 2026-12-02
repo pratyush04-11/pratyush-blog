@@ -1,0 +1,175 @@
+{# Reusable UI components. Import with: {% import "_macros.html" as ui with context %} #}
+
+{% macro section_head(index, eyebrow, heading, lead=None, link=None, link_label=None, id=None) %}
+<div class="section-head reveal">
+    <div>
+        <p class="label"><span class="label-index">{{ index }}</span> {{ eyebrow }}</p>
+        <h2 class="section-title"{% if id %} id="{{ id }}"{% endif %}>{{ heading | safe }}</h2>
+        {% if lead %}<p class="section-lead">{{ lead }}</p>{% endif %}
+    </div>
+    {% if link %}<a href="{{ link }}" class="text-link">{{ link_label }} <span aria-hidden="true">→</span></a>{% endif %}
+</div>
+{% endmacro %}
+
+
+{% macro page_hero(eyebrow, heading, lead=None) %}
+<section class="page-hero">
+    <div class="container">
+        <div class="masthead mono reveal" aria-hidden="true">
+            <span>{{ profile.name | upper }}</span><span class="sep">/</span><span>{{ eyebrow | upper }}</span>
+            <span class="masthead-right"><span class="pulse"></span>{{ profile.location | upper }}</span>
+        </div>
+        <p class="label reveal">— {{ eyebrow }}</p>
+        <h1 class="page-title reveal">{{ heading | safe }}</h1>
+        {% if lead %}<p class="page-lead reveal">{{ lead }}</p>{% endif %}
+        {{ caller() if caller }}
+    </div>
+</section>
+{% endmacro %}
+
+
+{# Responsive photo: expects <base>.webp and <base>.jpg under /static/ #}
+{% macro picture(base, alt, width, height, sizes="100vw", eager=False, cls="") %}
+<picture class="{{ cls }}">
+    <source srcset="{{ url_for('static', path=base ~ '.webp') }}" type="image/webp">
+    <img src="{{ url_for('static', path=base ~ '.jpg') }}" alt="{{ alt }}"
+         width="{{ width }}" height="{{ height }}" sizes="{{ sizes }}"
+         loading="{{ 'eager' if eager else 'lazy' }}" decoding="async">
+</picture>
+{% endmacro %}
+
+
+{% macro avatar(size="lg") %}
+{% if profile.photo %}
+{{ picture(profile.photo, "Portrait of " ~ profile.name, 480, 480, "240px", eager=True, cls="avatar avatar-" ~ size) }}
+{% else %}
+<div class="avatar avatar-{{ size }} avatar-monogram" role="img" aria-label="{{ profile.name }} monogram">{{ profile.initials }}</div>
+{% endif %}
+{% endmacro %}
+
+
+{% macro tags(items, label="Tech stack", limit=None) %}
+<ul class="tag-list" aria-label="{{ label }}">
+    {% for t in (items[:limit] if limit else items) %}<li class="tag">{{ t }}</li>{% endfor %}
+    {% if limit and items | length > limit %}<li class="tag tag-more">+{{ items | length - limit }}</li>{% endif %}
+</ul>
+{% endmacro %}
+
+
+{% macro project_meta(project) %}
+<p class="project-meta mono">
+    <span>{{ project.company }}</span><span class="dot" aria-hidden="true">·</span><span>{{ project.role }}</span><span class="dot" aria-hidden="true">·</span>
+    {% if project.start %}<time datetime="{{ project.start.strftime('%Y-%m') }}">{{ project.period }}</time>
+    {% else %}<span class="todo">{{ project.period }}</span>{% endif %}
+</p>
+{% endmacro %}
+
+
+{% macro project_card(project, heading="h3") %}
+<article class="project-card reveal" data-domain="{{ project.domain }}" data-tech="{{ project.search_tech }}">
+    <div class="project-thumb" aria-hidden="true">{{ project.diagram_svg | safe }}</div>
+    <div class="project-body">
+        <div class="project-top">
+            <span class="domain-tag">{{ project.domain }}</span>
+            {% if project.featured %}<span class="featured-tag">Featured</span>{% endif %}
+        </div>
+        <{{ heading }} class="project-title">
+            <a href="/projects/{{ project.slug }}" class="stretched-link">{{ project.title }}</a>
+        </{{ heading }}>
+        {{ project_meta(project) }}
+        <p class="project-overview">{{ project.overview }}</p>
+        <ul class="metric-list" aria-label="Highlights">
+            {% for h in project.highlights[:3] %}<li>{{ h }}</li>{% endfor %}
+        </ul>
+        {{ tags(project.tech, limit=5) }}
+        <span class="card-cta" aria-hidden="true">Read case study →</span>
+    </div>
+</article>
+{% endmacro %}
+
+
+{% macro post_card(post, featured=False) %}
+<article class="post-card{% if featured %} post-card-featured{% endif %} reveal" data-search="{{ post.search_text }}">
+    <div class="post-cover">
+        <img src="/blog/{{ post.slug }}/cover.svg" alt="" width="1200" height="630"
+             loading="{{ 'eager' if featured else 'lazy' }}" decoding="async">
+    </div>
+    <div class="post-body">
+        <div class="post-meta mono">
+            {% if featured %}<span class="latest"><span class="pulse"></span>Latest</span>{% endif %}
+            <span class="post-category">{{ post.category }}</span>
+            <span aria-hidden="true">·</span>
+            <time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime('%b %d, %Y') }}</time>
+            <span aria-hidden="true">·</span>
+            <span>{{ post.reading_time }} min read</span>
+        </div>
+        <h3 class="post-title"><a href="/blog/{{ post.slug }}" class="stretched-link">{{ post.title }}</a></h3>
+        <p>{{ post.summary }}</p>
+        {% if featured %}<span class="card-cta" aria-hidden="true">Read post →</span>{% endif %}
+    </div>
+</article>
+{% endmacro %}
+
+
+{% macro timeline(experience, compact=False) %}
+<ol class="timeline{% if compact %} timeline-compact{% endif %}">
+    {% for job in experience %}
+    <li class="timeline-item reveal">
+        <span class="timeline-marker{% if job.current %} current{% endif %}" aria-hidden="true"></span>
+        <article>
+            <header class="timeline-head">
+                <div>
+                    <h3 class="timeline-role">{{ job.role }}</h3>
+                    <p class="timeline-company">{{ job.company }} <span class="dot" aria-hidden="true">·</span> {{ job.location }}</p>
+                </div>
+                <p class="timeline-period mono">
+                    <time datetime="{{ job.start.strftime('%Y-%m') }}">{{ job.start.strftime('%b %Y') }}</time> –
+                    {% if job.end %}<time datetime="{{ job.end.strftime('%Y-%m') }}">{{ job.end.strftime('%b %Y') }}</time>{% else %}Present{% endif %}
+                    {% if job.current %}<span class="current-badge">Current</span>{% endif %}
+                </p>
+            </header>
+            <p class="timeline-summary">{{ job.summary }}</p>
+            {% if not compact %}
+            <ul class="bullet-list">
+                {% for b in job.bullets %}<li>{{ b }}</li>{% endfor %}
+            </ul>
+            {{ tags(job.tech) }}
+            {% endif %}
+        </article>
+    </li>
+    {% endfor %}
+</ol>
+{% endmacro %}
+
+
+{% macro skill_groups(skills) %}
+<div class="skill-grid">
+    {% for group in skills %}
+    <section class="skill-card reveal" aria-labelledby="skill-{{ loop.index }}">
+        <h3 id="skill-{{ loop.index }}" class="skill-title"><span class="label-index">{{ '%02d' % loop.index }}</span> {{ group.category }}</h3>
+        {{ tags(group["items"], label=group.category) }}
+    </section>
+    {% endfor %}
+</div>
+{% endmacro %}
+
+
+{% macro contact_links() %}
+<ul class="contact-grid">
+    <li>
+        <a class="contact-card reveal" href="mailto:{{ profile.email }}">
+            <span class="label">Email</span>
+            <strong>{{ profile.email }}</strong>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+    </li>
+    <li>
+        <a class="contact-card reveal" href="{{ profile.linkedin }}" target="_blank" rel="me noopener">
+            <span class="label">LinkedIn</span>
+            <strong>linkedin.com/in/pratyush-chaturvedi11</strong>
+            <span class="sr-only">(opens in a new tab)</span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+    </li>
+</ul>
+{% endmacro %}

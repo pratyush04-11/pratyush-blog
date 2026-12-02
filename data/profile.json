@@ -1,0 +1,39 @@
+{
+    "name": "Pratyush Chaturvedi",
+    "first_name": "Pratyush",
+    "initials": "PC",
+    "title": "Python Backend Developer",
+    "position": "Advanced Software Developer",
+    "company": "Amdocs",
+    "company_location": "Gurugram, India",
+    "location": "Noida, India",
+    "years": "7+",
+    "since": 2019,
+    "email": "pratyushchvd11@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/pratyush-chaturvedi11",
+    "site_url": "https://pratyush-chaturvedi.com",
+    "tagline": "I build scalable, production-ready backend systems with Python, FastAPI, PostgreSQL, Kafka and Kubernetes.",
+    "about": [
+        "I'm a Python Backend Developer with 7+ years of experience designing and building REST APIs, microservices and automation platforms. Today I work at Amdocs in the Telecom domain, where I'm building an RF Engineering site build automation platform from scratch with async FastAPI microservices, PostgreSQL on Amazon Aurora, Apache Kafka and AI-driven automation.",
+        "Before Amdocs, I spent six years at Accenture building automation and backend systems for Airline, Energy and Retail clients. I led the Network Tooling and Automation team, shipped Django and FastAPI applications to Azure Kubernetes Service, and turned slow, manual processes into fast, fully automated pipelines.",
+        "I care about clean system design, scalability and robustness, and about automating the boring parts so people can focus on the work that matters."
+    ],
+    "skills": [
+        {"category": "Languages", "items": ["Python (asyncio, asynchronous programming)", "SQL"]},
+        {"category": "Frameworks & Libraries", "items": ["FastAPI", "Django", "Flask", "SQLAlchemy (ORM)", "Celery (Beat and Worker)", "PyTest"]},
+        {"category": "Databases & Messaging", "items": ["PostgreSQL", "Amazon Aurora PostgreSQL", "Microsoft SQL Server", "MySQL", "NoSQL", "Redis", "Apache Kafka"]},
+        {"category": "Cloud & DevOps", "items": ["AWS", "Microsoft Azure", "Azure Kubernetes Service (AKS)", "Kubernetes HPA", "Docker", "CI/CD", "GitHub Actions", "Git", "GitLab"]},
+        {"category": "Architecture", "items": ["System Design", "Microservices", "Event-Driven Architecture", "Event Streaming", "Pub/Sub", "Scalability", "Fault Tolerance", "RESTful API Design"]},
+        {"category": "Data & Automation", "items": ["Data Migration", "Data Synchronization", "AI Automation", "ETL", "SSIS", "SSAS", "SQL Query Optimization"]},
+        {"category": "Integrations", "items": ["REST APIs", "Third-Party APIs", "ServiceNow", "Rundeck", "SharePoint"]},
+        {"category": "Practices & Tools", "items": ["Agile/Scrum", "Jira", "OOP", "Unit Testing", "API Testing", "Performance Optimization", "Logging"]},
+        {"category": "Domains", "items": ["Telecom (RF Engineering)", "Airline Revenue & Accounting", "Energy", "Retail"]}
+    ],
+    "certifications": ["Microsoft Certified: Azure Fundamentals (AZ-900)"],
+    "education": [
+        {"degree": "B.Tech in Computer Science", "school": "Babu Banarasi Das College of Engineering", "location": "Lucknow", "year": 2019}
+    ],
+    "languages": ["English", "Hindi"],
+    "photo": null,
+    "workspace_photo": null
+}

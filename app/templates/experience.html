@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+
+{% block content %}
+
+{% call ui.page_hero("Experience", profile.years ~ " years of <span class=\"gradient-text\">backend engineering.</span>", "From airline revenue systems to a Telecom automation platform built from scratch.") %}
+<nav class="chip-row reveal" aria-label="On this page">
+    <a href="#timeline" class="chip">Timeline</a>
+    <a href="#skills" class="chip">Skills</a>
+</nav>
+{% endcall %}
+
+<section class="section section-tight" aria-labelledby="timeline">
+    <div class="container narrow">
+        <h2 class="sr-only" id="timeline">Work timeline</h2>
+        {{ ui.timeline(experience) }}
+    </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="skills">
+    <div class="container">
+        {{ ui.section_head("02", "Skills", "Tools &amp; practices.", "Grouped the way I use them day to day.", id="skills") }}
+        {{ ui.skill_groups(skills) }}
+    </div>
+</section>
+
+{% endblock %}

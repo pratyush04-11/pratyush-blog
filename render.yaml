@@ -1,0 +1,14 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: pratyush-chaturvedi
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free            # change to "starter" to avoid cold starts
+    region: singapore     # closest Render region to India
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /healthz
+    domains:
+      - pratyush-chaturvedi.com
+      - www.pratyush-chaturvedi.com
